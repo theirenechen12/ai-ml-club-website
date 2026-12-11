@@ -27,14 +27,6 @@ const PageLead = styled.p`
   font-size: 18px;
 `;
 
-const Banner = styled.div`
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,0.08);
-  margin-bottom: 32px;
-  img { width: 100%; display: block; }
-`;
-
 const Block = styled.section`
   background: #151a2e;
   border: 1px solid rgba(255,255,255,0.08);
@@ -76,17 +68,19 @@ const Card = styled.article`
 `;
 
 const Avatar = styled.div`
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
   background: linear-gradient(135deg, #4f8cff 0%, #7b2ff7 50%, #00d4ff 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 22px;
   color: #fff;
   margin-bottom: 14px;
+  overflow: hidden;
+  img { width: 100%; height: 100%; object-fit: cover; }
 `;
 
 const Name = styled.h3`
@@ -112,14 +106,16 @@ const Bio = styled.p`
 `;
 
 const officers = [
-  { initials: "MR", name: "Mark Raspopov", role: "Founder & President", bio: "Leads club strategy, general meetings, and external partnerships. Coordinates with the club advisor on academic-year planning." },
-  { initials: "MF", name: "Matthew Floresca Tom", role: "Vice President", bio: "Supports the president in day-to-day operations, delegates tasks across the executive team, and helps organize hackathons and events." },
-  { initials: "AT", name: "Alston T.", role: "Project Manager", bio: "Plans and runs workshops and projects, helping students of all backgrounds learn AI and ML both in theory and in practice." },
-  { initials: "BA", name: "Brian Andrade", role: "Fundraising Chair", bio: "Secures sponsorships and funding to support club events, competitions, and resources." },
-  { initials: "BH", name: "Bohdan Hrotovytskyy", role: "Executive Member", bio: "Supports tabling, membership drives, and event logistics throughout the academic year." },
-  { initials: "CG", name: "Clara Garza", role: "Executive Member", bio: "Supports club operations and community outreach at campus and STEM events." },
-  { initials: "AL", name: "Aaran Li", role: "Executive Member", bio: "Contributes to event planning, tabling, and member engagement." },
-  { initials: "IC", name: "Irene Chen", role: "Executive Member", bio: "Supports club operations, communications, and community engagement." },
+  { initials: "MR", name: "Mark Raspopov", role: "President", bio: "Leads club strategy, general meetings, and external partnerships." },
+  { initials: "AT", name: "Alston Tang", role: "Vice President", bio: "Supports the president in day-to-day operations and helps organize events." },
+  { initials: "JM", name: "Jia Mistry", role: "Secretary", bio: "Manages club records, meeting minutes, and internal communications." },
+  { initials: "MF", name: "Matthew Floresca Tom", role: "Vice President", bio: "Supports operations, delegates tasks across the executive team, and helps organize hackathons." },
+  { initials: "AW", name: "Alynne Wong", role: "Treasurer", bio: "Manages club finances, budgeting, and funding requests." },
+  { initials: "BH", name: "Bohdan Hrotovytskyy", role: "VP of Internal Affairs", bio: "Oversees internal operations and member engagement." },
+  { initials: "MN", name: "Mar Nawaz", role: "Design Chair", bio: "Leads visual design and branding for club materials and events." },
+  { initials: "IC", name: "Irene Chen", role: "PR Chair", bio: "Handles public relations, communications, and community outreach." },
+  { initials: "JJ", name: "Joe Jimenez", role: "VP of External Affairs", bio: "Manages external partnerships and outreach to other organizations." },
+  { initials: "BT", name: "Brian Ta", role: "Fundraising Chair", bio: "Secures sponsorships and funding to support club events and resources." },
 ];
 
 const Officers = () => {
@@ -129,10 +125,6 @@ const Officers = () => {
         <PageTitle>Our Officers</PageTitle>
         <PageLead>The executive team that leads the club's events, workshops, and community.</PageLead>
       </PageHead>
-
-      <Banner>
-        <img src="/officers.jpg" alt="AI & ML Club officers team photo" />
-      </Banner>
 
       <Block>
         <BlockTitle>Executive Team</BlockTitle>
@@ -152,7 +144,7 @@ const Officers = () => {
       <Block>
         <BlockTitle>Club Advisor</BlockTitle>
         <Muted>The club is advised by faculty who help manage and guide its activities.</Muted>
-        <p><strong>Dr. Mohammad Pourhomayoun</strong> &mdash; Club Advisor</p>
+        <p><strong>Mohammad Pourhomayoun, Ph.D.</strong> &mdash; Advisor</p>
       </Block>
     </Container>
   );
